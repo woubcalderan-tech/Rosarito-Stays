@@ -1161,6 +1161,23 @@ export const rosaritoDemo = {
     },
   ],
   initialFeaturedSuiteId: "courtyard",
-  booking: demoBooking,
+  booking: {
+    ...demoBooking,
+    hero: image("explore/hero", ""),
+    heroEyebrow: "Your Baja Escape Awaits",
+    confirmationHeading: "Your Baja Escape Awaits!",
+    suitePhotoIds: {
+      oceanview: "suites/oceanview-living",
+      courtyard: "suites/courtyard-patio",
+      terrace: "suites/terrace-outdoor",
+      garden: "suites/garden-outdoor-dining",
+    },
+    unavailableDays: {
+      oceanview: [8, 9, 22, 23],
+      courtyard: [19, 20, 21, 27, 28],
+      terrace: [5, 6, 16, 17],
+      garden: [11, 12, 13, 24],
+    },
+  },
   photos: { directory: demoPhotoDirectory, variants: demoPhotoVariants },
 } satisfies PropertyConfig;

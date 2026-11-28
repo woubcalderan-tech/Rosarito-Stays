@@ -20,7 +20,7 @@ Development and the Pages review use Rosarito Stays. The standard build uses the
 2. Set `home.headline` as two lines. Set the body copy, banner, and discovery fields. When a location is configured, the homepage appends the city, region, and country to `home.description`. The optional `mobileDescription` supplies the alternate short mobile line.
 3. Add records to `suites`. Keep each `id` stable and each `slug` unique. The slug determines `/accommodations/:slug`. A suite with a `featured` block joins the carousel in ascending `order`. Use `initialFeaturedSuiteId` to choose the initial slide. The listing uses an optional `summary`, `maximumGuests`, `bedrooms`, and `amenities` with stable icon IDs. Add each approved gallery image once. The first gallery entry is the listing cover. Items may set an optional position such as 50% 54% for the listing crop. Gallery controls appear when there are two or more images. Change gallery order independently from the homepage featured photo. The fictional homepage keeps its approved `featured.description` copy.
 4. Add a `contact` block only for approved public email, telephone, WhatsApp, address, or social URLs. Set `verified: true` on a `client` profile only after verifying the contact channels. Missing fields stay absent. The shared footer uses the configured social URLs.
-5. Review `booking.guestCounts`, optional `earliestCheckIn`, latest dates, and `minimumNights`. Dates use YYYY-MM-DD. The checkout minimum advances by calendar days from the chosen check-in. The configured property timezone is available to future availability logic. The current form forwards selections to an internal demonstration route.
+5. Review `booking.guestCounts`, optional `earliestCheckIn`, latest dates, and `minimumNights`. Dates use YYYY-MM-DD. The checkout minimum advances by calendar days from the chosen check-in. The booking page evaluates today using the configured property timezone.
 
 Set the optional `accommodations` block for the listing hero, benefits, and booking banner. The capacity benefit substitutes `{guests}` with the largest configured suite capacity. An empty catalog displays an empty state.
 
@@ -49,7 +49,7 @@ The `/accommodations/:slug` route looks up the catalog record and passes it into
 
 - `details.bathrooms` and `details.description` are optional. Detail copy can expand on the listing summary without changing it.
 - `details.extraAmenities` adds detail-only amenities with shared icon IDs. Keep IDs unique across base and detail amenities.
-- `details.nightlyRate` uses a positive `amount` and an ISO currency code. The display uses the property locale. Demo rates are fictional and are separate from booking logic.
+- `details.nightlyRate` uses a positive `amount` and an ISO currency code. The booking estimate uses the configured fictional nightly rate and multiplies it by the number of nights in integer cents.
 - `details.highlights` accepts introductory text, feature strings, and ordered `photoIds`. The template resolves IDs from that suite's existing gallery and skips missing matches. No duplicate image files are needed.
 - `suiteDetails.benefits` and `suiteDetails.bookingBanner` hold property-wide copy. The banner substitutes the suite name for `{suite}`.
 
@@ -70,7 +70,23 @@ Below 48rem, Suite Details uses the same gallery state for its arrows, paginatio
 
 The mobile booking panel reuses `BookingSearch` with a suite prop. It requires a valid date pair and a configured guest count within `maximumGuests`. When capacity is omitted, the profile's guest options apply. The earliest check-in is the later of today in the property timezone and the profile's configured minimum date. Checkout follows the configured minimum nights and date limits.
 
-The demonstration route validates `suite`, `checkIn`, `checkOut`, and `guests` before displaying a submitted selection. The URL preserves those values on reload. Desktop booking links can still pass the suite alone. The form makes no availability lookup, reservation, or payment.
+The demonstration route validates `suite`, `checkIn`, `checkOut`, and `guests`. Legacy `guests` counts are treated as adults until adjusted. The booking page writes `adults` and `children` after edits and preserves the selection on reload. Desktop booking links can still pass the suite alone.
+
+### Booking availability and pricing
+
+The first booking stage reads capacity, nightly rate, and photographs from the suite catalog. Set optional `booking.hero` and `booking.heroEyebrow` for the introduction. Use `booking.suitePhotoIds` to select an existing gallery photo by suite ID. The fictional profile uses `booking.unavailableDays` to assign recurring blocked days of the month by suite ID. Days outside a month are ignored, and the neutral profile omits the fixtures and property photography.
+
+`AvailabilityService` returns the first occupied night in an arrival-inclusive, departure-exclusive interval. `PricingService` returns a nightly rate and accommodation subtotal in cents. The browser services support a local demonstration with no guest identities, payments, or reservation records. A future production server must be authoritative for pricing, availability, and reservation validation, including rechecking the inventory when a reservation is created.
+
+Guest Details and Review & Payment share the validated stay and estimate with Suite & Dates. The non-personal stay and current stage use booking query parameters. Guest details, arrival time, and requests stay in React memory for the mounted checkout. A full reload clears the guest draft and returns a Review & Payment link to Guest Details, provided the stay remains valid. Legal links open in independent tabs. The review acknowledgment resets when reopening the review or changing the stay.
+
+Use only fictional input. The demo checks telephone format without verifying a real subscriber, and its payment panel accepts no financial data. A future production integration will need a secure guest-data lifecycle, server-enforced stay validation, and a payment-provider integration established separately from the portfolio demo.
+
+Confirmation revalidates the stay, occupancy, guest details and demonstration acknowledgment. It creates a frozen, in-memory snapshot with the guest’s name, selected stay, pricing estimate, zero charge and a random demonstration reference. The editable guest draft is cleared on completion. The URL still holds only the non-personal selection and checkout step. A reload discards the snapshot and restores the appropriate editable stage. The reference is copied only through the explicit Copy Reference action.
+
+The client-side completion lock handles repeated activations within one mounted checkout. A future production backend must verify availability, pricing and payment on the server, atomically create reservations from valid holds, generate confirmation references on the server, and process retries with idempotent transaction handling. That work is deferred until an actual client requires it.
+
+The approved B1–B4 flow is included in v0.11.0-preview, with straight muted-olive progress connectors and section dividers centered on a diamond motif. Availability and pricing interfaces provide seams for future integrations. The remaining portfolio work is the final frontend audit and reusable template preparation.
 
 **Exercise.** In a local demo profile, temporarily lower one suite's `maximumGuests`. Reload its mobile details page and compare its guest selector with another suite. Restore the approved capacity after testing.
 

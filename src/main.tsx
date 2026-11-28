@@ -6,7 +6,6 @@ import { paths } from "./config/site";
 import { SiteLayout } from "./layout/SiteLayout";
 import {
   AccommodationsPage,
-  BookingPage,
   ContactPage,
   HomePage,
   NotFoundPage,
@@ -53,7 +52,12 @@ const router = createBrowserRouter(
           : []),
         { path: paths.accommodations, Component: AccommodationsPage },
         { path: `${paths.accommodations}/:slug`, Component: SuitePage },
-        { path: paths.booking, Component: BookingPage },
+        {
+          path: paths.booking,
+          lazy: async () => ({
+            Component: (await import("./pages/BookingPage")).BookingPage,
+          }),
+        },
         __HAS_CONTACT_PAGE__
           ? {
               path: paths.contact,

@@ -116,6 +116,7 @@ export function SiteLayout() {
     !!property.dining && pathname.replace(/\/$/, "") === paths.dining;
   const contactFaq =
     !!property.contactPage && pathname.replace(/\/$/, "") === paths.contact;
+  const booking = pathname.replace(/\/$/, "") === paths.booking;
   const suiteMatch = matchPath(`${paths.accommodations}/:slug`, pathname);
   const suiteDetails = Boolean(getSuite(suiteMatch?.params.slug));
   return (
@@ -133,7 +134,8 @@ export function SiteLayout() {
           propertyDetails ||
           destinationGuide ||
           dining ||
-          contactFaq
+          contactFaq ||
+          booking
         }
       />
       <main id="main-content" tabIndex={-1} ref={main}>
@@ -149,7 +151,8 @@ export function SiteLayout() {
           propertyDetails ||
           destinationGuide ||
           dining ||
-          contactFaq
+          contactFaq ||
+          booking
         }
       />
       {__SHOW_PREVIEW_CONTENT__ && (

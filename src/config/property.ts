@@ -434,6 +434,11 @@ export interface PropertyConfig {
   initialFeaturedSuiteId?: string;
   booking: {
     mode: "demo";
+    hero?: PropertyImage;
+    heroEyebrow?: string;
+    confirmationHeading?: string;
+    suitePhotoIds?: Readonly<Record<string, string>>;
+    unavailableDays?: Readonly<Record<string, readonly number[]>>;
     guestCounts: readonly number[];
     earliestCheckIn?: string;
     latestCheckIn: string;

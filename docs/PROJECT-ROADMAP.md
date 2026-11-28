@@ -2,17 +2,15 @@
 
 Rosarito Stays is a fictional hospitality demo, a development portfolio showcase, a reusable template, and a full-stack learning project. The approved homepage, existing routes, architecture, and Git history are the baseline.
 
-| Phase                                 | Work and completion criteria                                                                                                                                                                                                                                          |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0. Conversion audit                   | Complete. Documented architecture and the legacy photo inventory.                                                                                                                                                                                                     |
-| 1. Fictional identity and photography | Complete in v0.3.0-preview. Approved desktop and mobile homepage, fictional photography, and site-wide disclosure.                                                                                                                                                    |
-| 2. Reusable property configuration    | Complete in v0.4.0-preview. Typed property profiles now supply branding, content, suites, photography references, contact, and booking defaults. The demo and neutral standard build have separate profiles.                                                          |
-| 3. Portfolio content                  | Accommodations and Suite Details, The Residence, Property Details, Explore Rosarito, Dining, and Contact & FAQ are complete through v0.10.1-preview. Use clear fictional copy and skip unconfigured destinations.                                                     |
-| 4. Availability demo                  | Start with seeded data and a mock service, then move to an isolated demo database. Return simulated availability by suite and date. Test date boundaries, outages, and empty inventory.                                                                               |
-| 5. Reservation demo                   | Add simulated reservation state and conflict checks. Use server validation, atomic writes, idempotency, and resettable records. Keep public input to synthetic data and present confirmation as a simulation.                                                         |
-| 6. Administration demo                | Implement an isolated admin exercise using demo identities and role-based access. Exercise authorization, audit events, and inventory editing against synthetic records. Expose a read-only walkthrough if the public demo cannot reset write access safely.          |
-| 7. Payment simulation                 | Simulate success, decline, cancellation, and duplicate events with a mock adapter. An optional provider sandbox exercise must use test credentials and test fixtures. Keep card entry, payment collection, payouts, and live provider configuration outside the demo. |
-| 8. Template handoff                   | Document setup, configuration, assets, deployment, and accessibility checks. Verify the demo and client configurations have separate data, credentials, and hosting. Keep client integrations as future project work.                                                 |
+| Phase                                 | Work and completion criteria                                                                                                                                                                                      |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0. Conversion audit                   | Complete. Documented architecture and the legacy photo inventory.                                                                                                                                                 |
+| 1. Fictional identity and photography | Complete in v0.3.0-preview. Approved desktop and mobile homepage, fictional photography, and site-wide disclosure.                                                                                                |
+| 2. Reusable property configuration    | Complete in v0.4.0-preview. Typed property profiles now supply branding, content, suites, photography references, contact, and booking defaults. The demo and neutral standard build have separate profiles.      |
+| 3. Portfolio content                  | Accommodations and Suite Details, The Residence, Property Details, Explore Rosarito, Dining, and Contact & FAQ are complete through v0.10.1-preview. Use clear fictional copy and skip unconfigured destinations. |
+| 4. Complete booking experience        | Complete in v0.11.0-preview. Suite & Dates, Guest Details, Review & Payment, and Confirmation are simulations.                                                                                                    |
+| F1. Final frontend audit              | Remaining. Review the approved customer-facing experience, accessibility, and frontend behavior.                                                                                                                  |
+| F2. Reusable template preparation     | Remaining. Document verified client inputs, profile configuration, asset replacement, deployment, and handoff.                                                                                                    |
 
 ## Residence sequence
 
@@ -64,4 +62,15 @@ The dedicated Residence gallery remains deferred.
 1. C1 — Responsive Contact & FAQ page. Complete and visually approved on desktop and mobile, with reused photography, a simulated form, and centralized suite and guest policy answers.
 2. C2 — Final validation and publication. Included in v0.10.0-preview.
 
-The complete booking experience is the next milestone. The dedicated Residence gallery remains deferred.
+## Booking sequence
+
+1. B1 — Suite & Dates. Approved on desktop and mobile, including the responsive calendar, simulated availability, occupancy validation, and accommodation estimate.
+2. B2 — Guest Details and Review & Payment. Approved with an in-memory guest form, protected progression, and a simulated payment acknowledgment.
+3. B3 — Simulated Confirmation. Approved with a temporary confirmation snapshot, copyable reference, new reservation reset, and zero charge.
+4. B4 — Approved final straight muted-olive dividers with centered diamonds, final validation, and publication in v0.11.0-preview.
+
+The dedicated Residence gallery remains deferred.
+
+## Production backend deferral
+
+All planned customer-facing features are complete. Production backend development is deferred until an actual client requires it. Deferred scope includes a Supabase production database, real reservation creation and holds, server-authoritative availability and pricing, atomic double-booking prevention, administrator authentication and dashboard, real payment processing and webhooks, automated confirmation emails, and external booking-platform synchronization.

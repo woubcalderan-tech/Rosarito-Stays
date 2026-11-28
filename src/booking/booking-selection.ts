@@ -1,5 +1,6 @@
 import { property } from "../config/site";
 import type { Suite } from "../types/content";
+import { propertyToday } from "./calendar-date";
 
 export function minimumCheckout(checkIn: string, minimumNights: number) {
   if (!checkIn) return undefined;
@@ -18,15 +19,7 @@ export function suiteGuestCounts(suite: Suite) {
 }
 
 export function suiteEarliestCheckIn() {
-  const parts = new Intl.DateTimeFormat("en", {
-    timeZone: property.location?.timezone ?? "UTC",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-  const today = ["year", "month", "day"]
-    .map((part) => parts.find(({ type }) => type === part)?.value)
-    .join("-");
+  const today = propertyToday(property.location?.timezone ?? "UTC");
   const configured = property.booking.earliestCheckIn;
   return configured && configured > today ? configured : today;
 }

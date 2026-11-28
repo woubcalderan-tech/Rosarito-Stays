@@ -1,0 +1,320 @@
+.confirmation-content {
+  width: min(100%, 86rem);
+  margin-inline: auto;
+  padding: clamp(0.9rem, 1.6vw, 1.7rem) var(--booking-gutter)
+    clamp(1.5rem, 3.2vw, 3.5rem);
+}
+
+.confirmation-content > .booking-progress {
+  margin-bottom: clamp(1.1rem, 1.8vw, 2rem);
+}
+
+.confirmation-content .booking-progress ol {
+  margin-inline: auto;
+}
+
+.confirmation-intro {
+  display: grid;
+  justify-items: center;
+  gap: 0.42rem;
+  text-align: center;
+  color: var(--color-olive-hover);
+}
+
+.confirmation-check {
+  display: grid;
+  place-items: center;
+  width: clamp(2.75rem, 4.25vw, 4.65rem);
+  aspect-ratio: 1;
+  margin-bottom: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-olive);
+  color: white;
+}
+
+.confirmation-check svg {
+  width: 58%;
+  height: 58%;
+}
+
+.confirmation-intro .eyebrow,
+.confirmation-reference h2.eyebrow {
+  color: var(--color-terracotta);
+  font-family: var(--font-sans);
+  font-size: clamp(0.67rem, 0.93vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+.confirmation-intro h1 {
+  font-size: clamp(2.45rem, 4.3vw, 4.8rem);
+  line-height: 0.99;
+}
+
+.confirmation-intro > p:last-child {
+  color: var(--color-ink);
+  font-size: clamp(0.86rem, 1.26vw, 1.12rem);
+  max-inline-size: 65ch;
+}
+
+.confirmation-notice {
+  justify-content: center;
+  width: min(100%, 66rem);
+  margin: 1.15rem auto 0.85rem;
+  border: 1px solid #e5c3a9;
+  text-align: center;
+  color: var(--color-terracotta);
+  background: #f6e7d7;
+}
+
+.confirmation-reference {
+  display: grid;
+  justify-items: center;
+  gap: 0.33rem;
+  width: min(100%, 38rem);
+  margin: 0 auto clamp(1rem, 1.75vw, 1.8rem);
+  text-align: center;
+  padding: 0.75rem 0.8rem;
+}
+
+.confirmation-reference > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+}
+
+.confirmation-reference code {
+  color: var(--color-olive-hover);
+  font-family: var(--booking-serif);
+  font-size: clamp(1.18rem, 2.15vw, 2.25rem);
+  letter-spacing: 0.04em;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-reference > p {
+  font-size: 0.81rem;
+}
+
+.confirmation-copy-status {
+  min-height: 1.1em;
+  color: var(--color-olive);
+  font-weight: 650;
+}
+
+.confirmation-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.15rem;
+}
+
+.confirmation-details h2 {
+  margin-bottom: 0.65rem;
+}
+
+.confirmation-stay-layout {
+  display: grid;
+  gap: 0.58rem;
+  align-items: start;
+}
+
+.confirmation-stay-layout .booking-suite-image img {
+  aspect-ratio: 2.65;
+}
+
+.confirmation-stay-layout h3 {
+  color: var(--color-olive-hover);
+  font-size: clamp(1.55rem, 2.15vw, 2.25rem);
+  line-height: 1.02;
+  margin-bottom: 0.4rem;
+}
+
+.confirmation-stay ul {
+  display: grid;
+  gap: 0.23rem;
+}
+
+.confirmation-stay li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: clamp(0.78rem, 0.94vw, 0.98rem);
+  overflow-wrap: anywhere;
+}
+
+.confirmation-stay li svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  align-self: center;
+  color: var(--color-terracotta);
+}
+
+.confirmation-policy {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--booking-border);
+}
+
+.confirmation-policy li svg {
+  color: var(--color-olive);
+}
+
+.confirmation-pricing .booking-price-list {
+  border-top: 0;
+  padding-top: 0;
+  font-size: clamp(0.82rem, 1.07vw, 1.02rem);
+}
+
+.confirmation-pricing .booking-estimate {
+  margin-top: 0.75rem;
+}
+
+.confirmation-charge {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  margin: 1rem 0 0.55rem;
+  padding: 0.75rem 0.85rem;
+  max-inline-size: none;
+  border: 1px solid #c7cfac;
+  border-radius: 0.55rem;
+  background: #ebeccd;
+  color: var(--color-olive-hover);
+  font-size: clamp(1rem, 1.6vw, 1.45rem);
+}
+
+.confirmation-payment-note {
+  font-size: 0.82rem;
+  color: var(--booking-muted);
+}
+
+.confirmation-discovery {
+  margin-top: 1.35rem;
+  text-align: center;
+}
+
+.confirmation-discovery::before {
+  display: block;
+  width: 5.5rem;
+  height: 0.78rem;
+  margin: 0 auto 0.55rem;
+  background: var(--booking-divider-horizontal);
+  content: "";
+}
+
+.confirmation-discovery h2 {
+  margin-bottom: 0.7rem;
+  color: var(--color-olive-hover);
+}
+
+.confirmation-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.42rem, 1.1vw, 1rem);
+}
+
+.confirmation-cards a {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--booking-border);
+  border-radius: 0.7rem;
+  background: var(--booking-panel);
+}
+
+.confirmation-cards a img {
+  width: 100%;
+  aspect-ratio: 2.3;
+  object-fit: cover;
+}
+
+.confirmation-cards a > span {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  font-family: var(--booking-serif);
+  font-size: clamp(1.08rem, 1.9vw, 1.8rem);
+  line-height: 1.05;
+  text-align: left;
+}
+
+.confirmation-cards a:hover > span {
+  background: #f1e6d7;
+}
+
+.confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-top: clamp(1rem, 1.65vw, 1.7rem);
+}
+
+.confirmation-actions .action {
+  justify-content: center;
+  min-height: 2.75rem;
+  text-align: center;
+}
+
+.confirmation-contact {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-terracotta);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+@media (width < 48rem) {
+  .confirmation-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .confirmation-stay-layout {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    align-items: center;
+  }
+
+  .confirmation-stay-layout .booking-suite-image img {
+    aspect-ratio: 1.18;
+  }
+
+  .confirmation-cards a img {
+    aspect-ratio: 1.42;
+  }
+
+  .confirmation-cards a > span {
+    padding-inline: 0.35rem;
+  }
+
+  .confirmation-cards a > span svg {
+    width: 0.82rem;
+  }
+
+  .confirmation-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 30rem);
+    margin-inline: auto;
+  }
+}
+
+@media (width < 24rem) {
+  .confirmation-stay-layout,
+  .confirmation-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .confirmation-stay-layout .booking-suite-image img,
+  .confirmation-cards a img {
+    aspect-ratio: 2.2;
+  }
+}

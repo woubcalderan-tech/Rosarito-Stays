@@ -57,3 +57,9 @@ The desktop popup has a reserved overlay rail. Mobile uses a below-map panel for
 The approved Baja Culinary Journal references establish a panoramic hero, a featured lobster experience, four supporting experiences, a private-suite dining section, and a booking banner. The desktop and mobile implementations share the typed records, responsive image resolver, established branding, navigation, terracotta banner, and cream footer.
 
 Dining is editorial. The fictional profile supplies illustrative imagery and qualified copy about suite amenities. Restaurant identities, operating details, menus and reservations are outside the data model. The private-dining photo depicts the Garden Suite patio, and the closing CTA continues to the simulated booking flow. The local review profile enables the Dining route, shared navigation and footer entry. The neutral build omits Dining content and imagery.
+
+## Booking completion in v0.11.0-preview
+
+B1–B4 are approved, including the straight muted-olive dividers with centered diamonds. The complete customer-facing simulation uses the typed suite catalog, availability and pricing service interfaces, and one validated stay across checkout. Guest details and the immutable confirmation stay in React memory. The neutral build excludes fictional booking fixtures and images. The review build preserves the fictional disclosure and indexing directives.
+
+All planned customer-facing features are complete. The final frontend audit and reusable template preparation are the remaining milestones. A production backend is deferred until an actual client requires it. The simulated checkout creates no real reservations, holds, charges, or email.

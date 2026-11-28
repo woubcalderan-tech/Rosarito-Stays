@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { useParams, useSearchParams } from "react-router";
-import { validSuiteBooking } from "../booking/booking-selection";
+import { useParams } from "react-router";
 import { paths, property, verifiedContact } from "../config/site";
 import { en } from "../localization/en";
 import { getSuite } from "../services/suites";
@@ -19,35 +18,6 @@ export function SuitePage() {
     <NotFoundPage />
   );
 }
-export function BookingPage() {
-  const [params] = useSearchParams();
-  const suite = getSuite(params.get("suite") ?? undefined);
-  const checkIn = params.get("checkIn") ?? "";
-  const checkOut = params.get("checkOut") ?? "";
-  const guests = params.get("guests") ?? "";
-  const hasSelection =
-    params.has("checkIn") || params.has("checkOut") || params.has("guests");
-  const valid = suite && validSuiteBooking(suite, checkIn, checkOut, guests);
-  return (
-    <PlaceholderPage title="Booking" description={property.booking.description}>
-      {suite && (
-        <>
-          <p>Selected suite: {suite.name}</p>
-          {valid && (
-            <p>
-              Check-in: {checkIn} · Check-out: {checkOut} · Guests: {guests}
-            </p>
-          )}
-          {!valid && hasSelection && (
-            <p>Choose valid dates and a guest count for this suite.</p>
-          )}
-          <p>{property.booking.description}</p>
-        </>
-      )}
-    </PlaceholderPage>
-  );
-}
-
 export function ContactPage() {
   const { address, email, telephone } = property.contact ?? {};
   return (
