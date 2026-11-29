@@ -8,8 +8,8 @@ import {
   AccommodationsPage,
   ContactPage,
   HomePage,
+  LegalPage,
   NotFoundPage,
-  PlaceholderPage,
   SuitePage,
 } from "./pages/Pages";
 import { ResidencePage } from "./pages/ResidencePage";
@@ -80,11 +80,11 @@ const router = createBrowserRouter(
           : []),
         {
           path: paths.privacy,
-          element: <PlaceholderPage title="Privacy Policy" />,
+          element: <LegalPage kind="privacy" />,
         },
         {
           path: paths.terms,
-          element: <PlaceholderPage title="Terms and Conditions" />,
+          element: <LegalPage kind="terms" />,
         },
         { path: "*", Component: NotFoundPage },
       ],

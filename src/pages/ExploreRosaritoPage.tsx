@@ -177,7 +177,11 @@ function DestinationGuidePage({ guide }: { guide: DestinationGuide }) {
           defaultSelectedId={defaultSelectedId}
           onSelectionChange={setSelectedId}
           onViewAttraction={visitCard}
-          backdrop={<RosaritoBackdrop city={property.location?.city} />}
+          backdrop={
+            property.kind === "fictional-demo" ? (
+              <RosaritoBackdrop city={property.location?.city} />
+            ) : null
+          }
           brandMark={wave}
           photographyDisclosure={guide.photographyDisclosure}
           resolveImage={propertyImage}

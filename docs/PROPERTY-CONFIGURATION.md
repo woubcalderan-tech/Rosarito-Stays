@@ -14,6 +14,14 @@ Each build selects one property profile. The profile holds display content and p
 
 Development and the Pages review use Rosarito Stays. The standard build uses the neutral template and omits the fictional brand, photo bundle, and suite catalog. Make a separate project for a real client and give its standard profile the `ClientPropertyConfig` type and `kind: "client"`. The Pages review command remains dedicated to the portfolio demo. Validate client changes with a local preview of the standard build.
 
+### Metadata and legal content
+
+Set `brand.description` for the initial HTML description and sharing fallback. Routes update the title, description, and Open Graph title and description once the application renders. The fictional review has no canonical URL and stays `noindex, nofollow`.
+
+A client profile can set `metadata.siteUrl` to its verified HTTPS base URL, including a deployment subdirectory if applicable. This enables canonical tags for known routes without query parameters. Set `metadata.socialImage` to an approved HTTPS sharing image when available. Set `metadata.allowIndexing` only after the client launch decision. The neutral and fictional profiles stay non-indexable regardless of this value. Add a verified sitemap and per-route server-rendered or pre-rendered sharing metadata when the hosting and indexing plan calls for them.
+
+Use `legal.privacy` and `legal.terms` for client-approved descriptions and paragraphs. The fictional policies explain the demo's actual behavior. Before a real launch, have the client establish the applicable privacy, retention, booking, cancellation, refund, and payment terms for its actual services and jurisdiction.
+
 ## Set up a client project
 
 1. Fill in `brand`, `locale`, and `location` using approved public information. Use a BCP 47 locale such as `en-US` and an IANA timezone such as `America/Los_Angeles`. Place verified brand assets in `public/` and use a path such as `/client-logo.svg` or `/client-icon.png`. Put the homepage metadata description in `brand.description`.
@@ -114,7 +122,9 @@ The optional `propertyDetails.mobile` block supplies alternate introduction and 
 
 ## Explore Rosarito destination guide
 
-The optional `destinationGuide` field holds the introduction, hero and mobile crop position, attraction section copy, ordered attraction records, map settings, photography disclosure, and shared booking banner configuration. Profiles with this field enable the approved responsive guide route and the shared Local Guide menu and footer links. The neutral profile omits the guide and retains the unmatched route behavior. The homepage discovery card keeps its existing behavior. The [photography inventory](PHOTO-REPLACEMENT-INVENTORY.md#e1-explore-rosarito-photography) lists the six local masters and 22 WebPs used in v0.8.0-preview.
+The optional `destinationGuide` field holds the introduction, hero and mobile crop position, attraction section copy, ordered attraction records, map settings, photography disclosure, and shared booking banner configuration. Profiles with this field enable the approved responsive guide route and the shared Local Guide menu and footer links. The neutral profile omits the guide and retains the unmatched route behavior. The homepage discovery card links to the guide when it is configured. The [photography inventory](PHOTO-REPLACEMENT-INVENTORY.md#e1-explore-rosarito-photography) lists the six local masters and 22 WebPs used in v0.8.0-preview.
+
+The Rosarito backdrop renders only in the fictional profile. A client guide needs its own approved artwork or map provider, verified positions, and a client-appropriate route.
 
 Each attraction has a stable ID, category and icon, proposed display copy, highlights, a responsive photo with alt text and depiction status, an order, and a schematic marker. Card and popup presentation should resolve the same record by ID. Optional extended copy, photo attribution, and `verifiedDestination` metadata support a future client. Verify destination facts and visitor information before client reuse. Keep real sources and verification dates with that data.
 
@@ -155,7 +165,7 @@ The review route is `/explore-rosarito/` under the existing Pages base path. A p
 
 ## Dining configuration
 
-The optional `dining` section defines the hero, desktop editorial heading, mobile introduction and icon highlights, featured experience, ordered supporting experiences, private suite dining section, booking banner, and culinary disclosure. The approved desktop and mobile page is included in v0.9.0-preview. The local demo and review builds enable `/dining/` and the shared Local Guide and footer links when the selected profile has this section. The neutral profile keeps Dining marked Coming soon and excludes the page and its fictional assets. The homepage discovery card retains its established presentation.
+The optional `dining` section defines the hero, desktop editorial heading, mobile introduction and icon highlights, featured experience, ordered supporting experiences, private suite dining section, booking banner, and culinary disclosure. The approved desktop and mobile page is included in v0.9.0-preview. The local demo and review builds enable `/dining/` and the shared Local Guide and footer links when the selected profile has this section. The neutral profile keeps Dining marked Coming soon and excludes the page and its fictional assets. The homepage Dining card links to the configured Dining page.
 
 `featuredExperience` and each entry in `supportingExperiences` use the same `DiningExperience` shape and render through `DiningExperienceCard` in `DiningPage.tsx`. Keep IDs unique and stable. The page preserves the configured array order, resolves each photo through the shared responsive image helper, and maps the four mobile highlight IDs to Lucide's `Fish`, `UtensilsCrossed`, `WavesHorizontal`, and `CookingPot`. `dining.css` controls the desktop grid, mobile rows, and stacked treatment at narrow widths.
 

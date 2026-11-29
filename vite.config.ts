@@ -2,8 +2,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { githubReview, reviewBase } from "./build/github-review.ts";
+import type { PropertyConfig } from "./src/config/property.ts";
 import { rosaritoDemo } from "./src/config/rosarito-demo.ts";
 import { standardProperty } from "./src/config/standard-property.ts";
+import { clientSiteUrl } from "./src/utils/site-metadata.ts";
 
 function escapeHtml(value: string) {
   return value
@@ -15,10 +17,14 @@ function escapeHtml(value: string) {
 
 export default defineConfig(({ command, isPreview, mode }) => {
   const review = mode === "review";
-  const profile =
+  const profile: PropertyConfig =
     review || (command === "serve" && !isPreview)
       ? rosaritoDemo
       : standardProperty;
+  const verifiedSite = clientSiteUrl(profile);
+  const allowIndexing = Boolean(
+    verifiedSite && profile.metadata?.allowIndexing,
+  );
   return {
     base: review ? reviewBase : "/",
     build: { outDir: review ? "dist-review" : "dist" },
@@ -33,6 +39,12 @@ export default defineConfig(({ command, isPreview, mode }) => {
             return {
               html: html
                 .replace(
+                  'content="noindex, nofollow"',
+                  allowIndexing
+                    ? 'content="index, follow"'
+                    : 'content="noindex, nofollow"',
+                )
+                .replace(
                   '<html lang="en">',
                   () => `<html lang="${escapeHtml(profile.locale)}">`,
                 )
@@ -40,14 +52,49 @@ export default defineConfig(({ command, isPreview, mode }) => {
                   "<title></title>",
                   () => `<title>${escapeHtml(profile.brand.name)}</title>`,
                 ),
-              tags: profile.brand.favicon
-                ? [
-                    {
-                      tag: "link",
-                      attrs: { rel: "icon", href: profile.brand.favicon },
-                    },
-                  ]
-                : [],
+              tags: [
+                {
+                  tag: "meta",
+                  attrs: {
+                    name: "description",
+                    content: profile.brand.description,
+                  },
+                },
+                {
+                  tag: "meta",
+                  attrs: { property: "og:title", content: profile.brand.name },
+                },
+                {
+                  tag: "meta",
+                  attrs: {
+                    property: "og:description",
+                    content: profile.brand.description,
+                  },
+                },
+                {
+                  tag: "meta",
+                  attrs: { property: "og:type", content: "website" },
+                },
+                ...(verifiedSite && profile.metadata?.socialImage
+                  ? [
+                      {
+                        tag: "meta",
+                        attrs: {
+                          property: "og:image",
+                          content: profile.metadata.socialImage,
+                        },
+                      },
+                    ]
+                  : []),
+                ...(profile.brand.favicon
+                  ? [
+                      {
+                        tag: "link",
+                        attrs: { rel: "icon", href: profile.brand.favicon },
+                      },
+                    ]
+                  : []),
+              ],
             };
           },
         },

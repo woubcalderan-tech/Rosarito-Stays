@@ -15,7 +15,8 @@ export function CheckoutIntro({
   const guest = stage === "guest-details";
   const heading = guest ? "Guest Details" : "Review & Payment";
   const description = guest
-    ? "Tell us a little about yourself so we can prepare for your Rosarito getaway."
+    ? (property.booking.guestIntro ??
+      "Tell us a little about yourself so we can prepare for your stay.")
     : "Review your reservation details before completing your booking.";
   const hero =
     guest &&

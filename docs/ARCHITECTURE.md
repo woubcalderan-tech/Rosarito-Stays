@@ -12,15 +12,15 @@ Vite serves a React single-page app. React Router owns the route tree and the sh
 | `src/hooks`, `src/utils`              | Route focus and title formatting                                 |
 | `src/assets/images`, `public`         | Approved web image destination and static files                  |
 
-The catalog service remains the data boundary for future availability exercises. The fictional demo will use isolated synthetic data and simulated reservations, payments, and confirmations. Any future client project supplies its own verified content, configuration, and services. See the [portfolio and template audit](PORTFOLIO-TEMPLATE-AUDIT.md) for current hardcoded values and migration steps.
+The catalog supplies suite data. The booking demo keeps guest drafts and confirmation snapshots in memory and uses deterministic availability and integer-cent estimates. A future client project supplies verified content, configuration, and production services. See the [portfolio and template audit](PORTFOLIO-TEMPLATE-AUDIT.md) for release-readiness findings.
 
-The static HTML sets a robots noindex directive, and `robots.txt` disallows crawling. Keep staging private when it is hosted. Future production hosting needs SPA fallback for deep links, an intentional HTTP 404 strategy, and a separate indexing decision.
+The review and neutral builds send `noindex, nofollow` in the static HTML. The bundled robots file permits crawling so accessible crawlers can see the directive. A host applies robots rules from its origin root. Future production hosting needs SPA fallback for deep links, an intentional HTTP 404 strategy, and a separate indexing decision. See [Google Search Central's guidance on noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
 
 ## Shared navigation and footer
 
-The desktop disclosures, mobile menu, and shared footer use the groups in `src/config/site.ts`. Explore Rosarito, Dining, and Property Details remain labeled Coming soon until their destinations exist. The Residence uses `/the-residence`. The footer's unconfigured Instagram, Facebook, and YouTube SVGs appear in local development and the Pages review and do not link out. The local Simple Icons copies are attributed in `src/assets/brand/social/LICENSE.txt`. The marks belong to their respective owners.
+The desktop disclosures, mobile menu, and shared footer use the groups in `src/config/site.ts`. Configured destinations link directly. The Residence uses `/the-residence`. The footer's unconfigured Instagram, Facebook, and YouTube SVGs are non-interactive in the fictional review, and the neutral profile omits them. The local Simple Icons copies are attributed in `src/assets/brand/social/LICENSE.txt`. The marks belong to their respective owners.
 
-Homepage discovery cards reference the same destination records as shared navigation. Explore Rosarito is planned for `/explore-rosarito`, Property Highlights points to the future `/property-details` page, and Dining is planned for `/dining`. Until those routes exist, all three show Coming soon as non-interactive text. Mockup descriptions are marked provisional in `src/data/home-discovery.ts` and are limited to local development and the Pages review.
+Homepage discovery cards share the destination records used by the navigation. Explore Rosarito, Property Highlights, and Dining link to their configured pages. Profiles without an optional destination retain its non-interactive state. The dedicated Residence gallery remains deferred.
 
 ## Property profiles and fictional photography
 

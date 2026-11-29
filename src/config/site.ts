@@ -26,15 +26,18 @@ export const discoveryDestinations: Record<
 > = {
   explore: {
     label: property.home.discovery.explore.heading,
+    to: property.destinationGuide ? paths.exploreRosarito : undefined,
     futurePath: property.home.discovery.explore.futurePath,
   },
   property: {
     label: "Property Details",
+    to: property.propertyDetails ? paths.propertyDetails : undefined,
     futurePath:
       property.home.discovery.property.futurePath ?? paths.propertyDetails,
   },
   dining: {
     label: property.home.discovery.dining.heading,
+    to: property.dining ? paths.dining : undefined,
     futurePath: property.home.discovery.dining.futurePath ?? paths.dining,
   },
 };
@@ -52,27 +55,12 @@ export const navigation: readonly {
   },
   {
     label: "Local Guide",
-    entries: [
-      property.destinationGuide
-        ? {
-            label: discoveryDestinations.explore.label,
-            to: paths.exploreRosarito,
-          }
-        : discoveryDestinations.explore,
-      property.dining
-        ? { label: discoveryDestinations.dining.label, to: paths.dining }
-        : discoveryDestinations.dining,
-    ],
+    entries: [discoveryDestinations.explore, discoveryDestinations.dining],
   },
   {
     label: "Details",
     entries: [
-      property.propertyDetails
-        ? {
-            label: discoveryDestinations.property.label,
-            to: paths.propertyDetails,
-          }
-        : discoveryDestinations.property,
+      discoveryDestinations.property,
       { label: "Contact & FAQ", to: paths.contact },
     ],
   },

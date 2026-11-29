@@ -9,8 +9,8 @@ Rosarito Stays is a fictional hospitality demo, a development portfolio showcase
 | 2. Reusable property configuration    | Complete in v0.4.0-preview. Typed property profiles now supply branding, content, suites, photography references, contact, and booking defaults. The demo and neutral standard build have separate profiles.      |
 | 3. Portfolio content                  | Accommodations and Suite Details, The Residence, Property Details, Explore Rosarito, Dining, and Contact & FAQ are complete through v0.10.1-preview. Use clear fictional copy and skip unconfigured destinations. |
 | 4. Complete booking experience        | Complete in v0.11.0-preview. Suite & Dates, Guest Details, Review & Payment, and Confirmation are simulations.                                                                                                    |
-| F1. Final frontend audit              | Remaining. Review the approved customer-facing experience, accessibility, and frontend behavior.                                                                                                                  |
-| F2. Reusable template preparation     | Remaining. Document verified client inputs, profile configuration, asset replacement, deployment, and handoff.                                                                                                    |
+| F1. Final frontend audit              | Complete in v1.0.0. Approved navigation, legal disclosures, metadata and profile corrections.                                                                                                                     |
+| F2. Reusable template preparation     | Complete in v1.0.0. Client customization, photography, deployment, backend boundaries and handoff guides.                                                                                                         |
 
 ## Residence sequence
 

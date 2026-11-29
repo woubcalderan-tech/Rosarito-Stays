@@ -1165,6 +1165,8 @@ export const rosaritoDemo = {
     ...demoBooking,
     hero: image("explore/hero", ""),
     heroEyebrow: "Your Baja Escape Awaits",
+    guestIntro:
+      "Tell us a little about yourself so we can prepare for your Rosarito getaway.",
     confirmationHeading: "Your Baja Escape Awaits!",
     suitePhotoIds: {
       oceanview: "suites/oceanview-living",
@@ -1177,6 +1179,25 @@ export const rosaritoDemo = {
       courtyard: [19, 20, 21, 27, 28],
       terrace: [5, 6, 16, 17],
       garden: [11, 12, 13, 24],
+    },
+  },
+  legal: {
+    privacy: {
+      description:
+        "How information is handled in the Rosarito Stays demonstration.",
+      paragraphs: [
+        "Rosarito Stays is a fictional portfolio demonstration. Please use fictional information in the booking and contact forms.",
+        "Guest details, contact form entries, and demonstration confirmations are handled temporarily in your browser. The application does not transmit or save those entries. A reload clears the draft or confirmation. Non-personal booking selections, such as suite, dates, and guest counts, may appear in the URL.",
+        "The contact form simulates submission. No message is sent. There is no production reservation database, and no payment information is collected.",
+      ],
+    },
+    terms: {
+      description: "The scope of the fictional Rosarito Stays demonstration.",
+      paragraphs: [
+        "Rosarito Stays is a fictional hospitality portfolio demonstration. Its property photography is AI-generated and does not represent accommodation available to book.",
+        "Suite availability, prices, reservations, payments, and confirmation references are simulated. Completing the flow creates no reservation or hold and charges no money.",
+        "The contact form is a simulation. It does not send messages or deliver confirmation emails.",
+      ],
     },
   },
   photos: { directory: demoPhotoDirectory, variants: demoPhotoVariants },

@@ -63,3 +63,46 @@ Dining is editorial. The fictional profile supplies illustrative imagery and qua
 B1–B4 are approved, including the straight muted-olive dividers with centered diamonds. The complete customer-facing simulation uses the typed suite catalog, availability and pricing service interfaces, and one validated stay across checkout. Guest details and the immutable confirmation stay in React memory. The neutral build excludes fictional booking fixtures and images. The review build preserves the fictional disclosure and indexing directives.
 
 All planned customer-facing features are complete. The final frontend audit and reusable template preparation are the remaining milestones. A production backend is deferred until an actual client requires it. The simulated checkout creates no real reservations, holds, charges, or email.
+
+## F1 final frontend audit
+
+The audit used release `v0.11.0-preview` at `2be906c5b5ef2f9052570b6d2ad79bf122b3bc1d` as the published baseline. Corrections were verified in the local review and neutral builds. F1 was approved and its corrections are included in v1.0.0.
+
+| Severity | Finding and disposition                                                                                                                                                                                                                                                                   |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Critical | No release blocker found in the audited frontend scope.                                                                                                                                                                                                                                   |
+| High     | Homepage discovery still said Coming soon for three published destinations. Cards now share the navigation's configured links. Both legal routes were placeholders. They now show profile-owned disclosures for the actual demonstration.                                                 |
+| Medium   | Open Graph metadata and a client canonical/indexing option were absent. The HTML now has a sharing fallback and the app updates metadata per route. Verified client HTTPS configuration controls canonical URLs and optional indexing. Demo and neutral builds stay noindex and nofollow. |
+| Medium   | Guest Details embedded Rosarito copy in the reusable checkout intro. The fictional profile now supplies that copy and the neutral template uses a generic fallback. The Rosarito map backdrop also stays confined to the fictional profile.                                               |
+| Low      | Static share scrapers may see brand-level metadata before JavaScript runs. The published preview intentionally has no canonical or sitemap. A production host still needs its own per-route sharing, sitemap, and HTTP 404 plan.                                                          |
+| Deferred | The dedicated Residence gallery, client-approved map artwork and route, client-approved legal terms, and production integrations remain outside F1.                                                                                                                                       |
+
+### Browser, accessibility and privacy
+
+- Checked all configured routes and an unknown URL at 390, 768, and 1440 CSS pixels, including direct links, reloads, internal destinations, menu controls, keyboard focus, footer links, image alt attributes, form labels, and visible headings. GitHub Pages returned HTTP 404 for the unknown address. Checked browser history and confirmed unconfigured demo social marks are non-interactive.
+- Matched the ten unchanged content pages and all four booking stages pixel for pixel at 390 and 1440 pixels. Matched the homepage above discovery. The intentional homepage difference is the discovery links and removal of their stale badges. The existing legal layouts now contain disclosures.
+- Reused the complete booking harness at seven widths, including Pixel 9, for all four suites. Checked blocked stays, acknowledgment, repeated activation, reference copying, back and forward, direct stage access, reload, and reset. Verified the simulated contact form, FAQ disclosures, suite gallery keyboard interactions, and the map dialog's Escape and focus restoration. There is no suite lightbox in the approved implementation.
+- Sampled solid-palette contrast ratios were 15.27:1 for ink on cream, 10.57:1 for olive on cream and 6.20:1 for terracotta on cream. Sampled gallery dots, calendar controls, mobile menu and map controls measured at least 24 by 24 CSS pixels. The sampled mobile featured section had no animation under reduced motion. This was representative coverage and did not establish full WCAG conformance. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- Fictional contact and checkout input produced no delivery, payment, hold, or reservation. The booking harness detected no test data in URLs, history state, cookies, storage, logs or requests. No foreign asset requests appeared in the representative performance samples. Credential/private-file checks and the dependency audit reported no findings. The map development harness and original photographic masters stay out of both builds.
+
+### Performance measurements
+
+One cold browser context per route and viewport on local Edge, with reduced motion and no artificial network or CPU throttling. Sampled initial resources before scrolling, at 1440 × 900 and 412 × 915 with DPR 2.625 on mobile. These are laboratory samples, not field data.
+
+| Route            | Published LCP at 1440 / 412 ms | Local LCP at 1440 / 412 ms | Published initial JS / CSS KiB |
+| ---------------- | -----------------------------: | -------------------------: | -----------------------------: |
+| Homepage         |                     1720 / 484 |                  360 / 284 |                       126 / 18 |
+| Accommodations   |                      680 / 440 |                  240 / 356 |                       126 / 18 |
+| Explore Rosarito |                     1392 / 932 |                  356 / 372 |                       134 / 22 |
+| Dining           |                     1356 / 392 |                  304 / 276 |                       128 / 20 |
+| Booking          |                      992 / 420 |                  376 / 364 |                       139 / 24 |
+
+Initial WebP transfers ranged from 340 to 957 KiB. Observed layout shift was 0 to 0.007. The homepage used different desktop and mobile hero candidates. Visible priority images decoded, and below-fold images retained native lazy loading. Explore Rosarito, Dining and Booking loaded route-specific JS chunks. The measured payload, rendering and layout shift did not warrant an optimization change. Detailed browser observations are in the F1 audit artifacts outside the repository.
+
+### Template and production boundaries
+
+The profile owns branding, property content, photo references, suite inventory and rates, amenities, policies, contact, guide and Dining content, metadata and booking defaults. The neutral build rendered successfully with omitted optional fields and excluded fictional data and photography. The typed availability and pricing interfaces currently operate synchronously on demo data. A real integration needs asynchronous server calls and server-authoritative validation and pricing. Atomic reservation creation, hold expiry, payment verification and idempotency, confirmation generation, and delivery remain client work. The simulated completion function neither accepts payment credentials nor invokes production services. Production backend development remains deferred until an actual client requires it.
+
+## F2 stable frontend handoff
+
+v1.0.0 completes the approved frontend scope. The [client customization guide](CLIENT-CUSTOMIZATION-GUIDE.md), [deployment guide](CLIENT-DEPLOYMENT-GUIDE.md), [backend integration guide](BACKEND-INTEGRATION-GUIDE.md), and [delivery checklist](CLIENT-DELIVERY-CHECKLIST.md) cover reuse in a separate client repository. The [photography workflow](PHOTO-REPLACEMENT-INVENTORY.md#client-photography-replacement-workflow) covers responsive assets and verified replacements. The F1 measurements and representative accessibility limits remain applicable. Production reservations, payments, messaging and operational services remain deferred.

@@ -67,12 +67,30 @@ export function PlaceholderPage({
     </>
   );
 }
+export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
+  const title = kind === "privacy" ? "Privacy Policy" : "Terms and Conditions";
+  const copy = property.legal?.[kind];
+  return (
+    <PlaceholderPage
+      title={title}
+      description={
+        copy?.description ?? "The property has not provided this policy."
+      }
+    >
+      {copy?.paragraphs.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </PlaceholderPage>
+  );
+}
+
 export function NotFoundPage() {
   return (
     <>
       <Metadata
         title="Page not found"
         description="This page could not be found."
+        notFound
       />
       <Section labelledBy="not-found-title">
         <h1 id="not-found-title">Page not found</h1>

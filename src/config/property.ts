@@ -365,6 +365,17 @@ export interface PropertyConfig {
     timezone: string;
   };
   locale: string;
+  metadata?: {
+    siteUrl: `https://${string}`;
+    allowIndexing?: boolean;
+    socialImage?: `https://${string}`;
+  };
+  legal?: Partial<
+    Record<
+      "privacy" | "terms",
+      { description: string; paragraphs: readonly string[] }
+    >
+  >;
   home: {
     headline: readonly [string, string];
     description: string;
@@ -436,6 +447,7 @@ export interface PropertyConfig {
     mode: "demo";
     hero?: PropertyImage;
     heroEyebrow?: string;
+    guestIntro?: string;
     confirmationHeading?: string;
     suitePhotoIds?: Readonly<Record<string, string>>;
     unavailableDays?: Readonly<Record<string, readonly number[]>>;

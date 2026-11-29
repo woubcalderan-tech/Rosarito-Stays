@@ -1,8 +1,8 @@
 # Rosarito Stays
 
-Rosarito Stays is a **fictional premium vacation-rental demonstration** set in Rosarito, Baja California. It is a web development portfolio showcase, a starting point for reusable hospitality websites, and a practical full-stack learning project. It has no live inventory and does not accept reservations or payments.
+Rosarito Stays is a **fictional premium vacation-rental demonstration** set in Rosarito, Baja California. It is Krinein Digital’s flagship web development portfolio project and a reusable hospitality frontend template. It has no live inventory and does not accept reservations or payments.
 
-The approved desktop and mobile homepage designs are the visual baseline. The site uses React, TypeScript, Vite, and React Router. The booking flow takes visitors from suite selection and simulated availability through guest details, review, and confirmation.
+**Stable frontend release v1.0.0.** The site uses React, TypeScript, Vite, React Router, and Tailwind CSS. It includes a responsive homepage, suite listing and galleries, the Residence and Property Details pages, an interactive destination guide, Dining, Contact & FAQ, legal disclosures, and a four-stage booking simulation. [Open the published demonstration](https://woubcalderan-tech.github.io/Rosarito-Stays/).
 
 ## Getting started
 
@@ -38,13 +38,22 @@ The approved desktop and mobile [Contact & FAQ page](https://woubcalderan-tech.g
 
 The approved [booking experience](https://woubcalderan-tech.github.io/Rosarito-Stays/booking/) is included in `v0.11.0-preview`. It offers per-suite simulated availability, date and occupancy validation, accommodation estimates, guest details, review, payment acknowledgment, and a copyable demonstration confirmation. All confirmations charge zero. Guest information and confirmations stay in memory and clear on reload. Desktop and mobile use the approved straight muted-olive dividers with centered diamonds.
 
-All planned customer-facing features are complete. The remaining milestones are the final frontend audit and reusable template preparation. Production backend development is deferred until an actual client requires it. See the [project roadmap](docs/PROJECT-ROADMAP.md) for scope and the [configuration guide](docs/PROPERTY-CONFIGURATION.md#booking-availability-and-pricing) for service boundaries.
+The approved frontend audit and reusable template handoff complete the frontend project. Production backend development is deferred until an actual client requires it. See the [project roadmap](docs/PROJECT-ROADMAP.md) for scope and the [configuration guide](docs/PROPERTY-CONFIGURATION.md#booking-availability-and-pricing) for service boundaries.
 
 Local development and the explicit Pages review build show the site-wide disclosure. The standard build selects the neutral profile and excludes fictional content, imagery, and policies. The manual review deployment uses `noindex, nofollow`. The dedicated Residence gallery remains deferred.
 
 Use a separate project configuration and deployment for each future client. The client supplies verified property content, contact details, and licensed photographs. The portfolio demo stays isolated from client data and services.
 
 [Property configuration](docs/PROPERTY-CONFIGURATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Conversion audit](docs/PORTFOLIO-TEMPLATE-AUDIT.md) · [Fictional photography inventory](docs/PHOTO-REPLACEMENT-INVENTORY.md) · [Design system](docs/DESIGN-SYSTEM.md) · [Roadmap](docs/PROJECT-ROADMAP.md)
+
+## Client handoff documentation
+
+- [Client customization guide](docs/CLIENT-CUSTOMIZATION-GUIDE.md) covers a separate client repository, property configuration, and validation.
+- [Client deployment guide](docs/CLIENT-DEPLOYMENT-GUIDE.md) covers building, static hosting, routing, HTTPS, and rollback.
+- [Backend integration guide](docs/BACKEND-INTEGRATION-GUIDE.md) maps the current service boundaries to future production requirements.
+- [Client delivery checklist](docs/CLIENT-DELIVERY-CHECKLIST.md) separates informational website acceptance from production direct booking.
+
+The standard build reads `src/config/standard-property.ts` for branding, location, photos, suites, policies, contact details, local content, and metadata. Development and review use `src/config/rosarito-demo.ts`. Availability, checkout and contact submissions remain simulated. Guest drafts and confirmations stay in browser memory. Production inventory, payments, delivery, administrator tools and calendar sync are deferred. The audit used representative accessibility and security checks.
 
 ## Learning notes
 
